@@ -1,0 +1,32 @@
+<h2>20 últioms Movimientos</h2>
+
+<form method="GET" action="/cobranza/movimientos">
+  <label>ID Empresa</label>
+  <input type="text" name="id_empresa" value="<%= id_empresa %>" required>
+  <button type="submit">Buscar</button>
+</form>
+
+<% if (empresa) { %>
+  <h3><%= empresa %></h3>
+
+  <table border="1" cellpadding="4">
+    <tr>
+      <th>Fecha</th>
+      <th>ID</th>
+      <th>Empresa</th>
+      <th>Movimiento</th>
+      <th>Valor</th>
+    </tr>
+
+    <% cobranzas.forEach(c => { %>
+      <tr>
+        <!-- 👇 mostramos directamente la fecha en formato uruguayo -->
+        <td><%= c.fecha %></td>
+        <td><%= c.id_empresa %></td>
+        <td><%= c.empresa %></td>
+        <td><%= c.movimiento %></td>
+        <td style="text-align:right;"><%= c.valor %></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>

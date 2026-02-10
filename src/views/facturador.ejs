@@ -1,0 +1,239 @@
+<main class="container">
+  <!-- Título arriba -->
+  
+
+  <!-- Fila superior: form a la izquierda, grid a la derecha -->
+  <div class="flex-container">
+         <!-- Formulario compacto -->
+    <form id="facturaForm" class="left" autocomplete="off">
+  <fieldset>
+    <legend><p>Fecha: <%= fecha %></p></legend>
+
+    <!-- ID Empresa y Teléfono en la misma línea -->
+    <div class="form-row">
+      <div>
+        <label for="id_empresa">ID Empresa</label>
+        <input type="text" id="id_empresa" name="id_empresa">
+      </div>
+      <div>
+        <label for="telefono">Teléfono</label>
+        <input type="text" id="telefono" readonly>
+      </div>
+    </div>
+
+    <label for="empresa">Nombre</label>
+    <input type="text" id="empresa" readonly>
+
+    <label for="direccion">Dirección</label>
+    <input type="text" id="direccion" readonly>
+  </fieldset>
+
+  <fieldset>
+    <legend>Producto</legend>
+    
+    <!-- Código, Precio y Cantidad en la misma línea -->
+    <div class="form-row">
+      <div>
+        <label for="codigo_producto">Código</label>
+        <input type="text" id="codigo_producto" name="codigo_producto">
+      </div>
+      <div>
+        <label for="precio">Precio</label>
+        <input type="number" id="precio" readonly>
+      </div>
+      <div>
+        <label for="cantidad">Cantidad</label>
+        <input type="number" id="cantidad">
+      </div>
+    </div>
+       <div>
+         <label for="producto">Nombre</label>
+         <input type="text" id="producto" readonly>
+       </div>
+  </fieldset>
+</form>
+
+    <!-- Grid prenota -->
+    <section id="prenota" class="right">
+      <h2>Items en prenota</h2>
+      <% if (prenota && prenota.length > 0) { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Nro Factura</th>
+              <th>Fecha</th>
+              <th>ID Empresa</th>
+              <th>Empresa</th>
+              <th>Código Producto</th>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Precio</th>
+              <th>Subtotal</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% prenota.forEach(item => { %>
+              <tr>
+                <td><%= item.numero_factura %></td>
+                <td><%= item.fecha %></td>
+                <td><%= item.id_empresa %></td>
+                <td><%= item.empresa %></td>
+                <td><%= item.codigo_producto %></td>
+                <td><%= item.producto %></td>
+                <td><%= item.cantidad %></td>
+                <td><%= item.precio.toFixed(2) %></td>
+                <td><%= item.subtotal.toFixed(2) %></td>
+                <td><%= item.total.toFixed(2) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>No hay ítems cargados.</p>
+      <% } %>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Al cargar la página, foco inicial en id_empresa
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('id_empresa').focus();
+  });
+
+  // Enter en id_empresa → busca empresa y pasa a codigo_producto
+  document.getElementById('id_empresa').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      buscarEmpresa();
+      document.getElementById('codigo_producto').focus();
+    }
+  });
+
+  // Enter en codigo_producto → busca producto y pasa a cantidad
+  document.getElementById('codigo_producto').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      buscarProducto();
+      document.getElementById('cantidad').focus();
+    }
+  });
+
+  // Enter en cantidad → agrega ítem y vuelve a codigo_producto
+  document.getElementById('cantidad').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      agregarItem();
+    }
+  });
+
+  // Atajos globales para cerrar venta (g/G o p/P)
+  document.addEventListener('keydown', e => {
+    const codigo = document.getElementById('codigo_producto');
+    // Solo si el campo está vacío y no estamos escribiendo un código
+    if (codigo && codigo.value === '') {
+      if (e.key.toLowerCase() === 'g') {
+        e.preventDefault();
+        cerrarVenta('g');
+      }
+      if (e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        cerrarVenta('p');
+      }
+    }
+  });
+
+  function buscarEmpresa() {
+    const id = document.getElementById('id_empresa').value;
+    fetch(`/facturador/empresa?id_empresa=${id}`)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('empresa').value = data.empresa;
+        document.getElementById('direccion').value = data.direccion;
+        document.getElementById('telefono').value = data.telefono;
+      });
+  }
+
+  function buscarProducto() {
+    const codigo = document.getElementById('codigo_producto').value;
+    fetch(`/facturador/producto?codigo_producto=${codigo}`)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('producto').value = data.producto;
+        document.getElementById('precio').value = data.precio;
+      });
+  }
+
+  function agregarItem() {
+    const datos = {
+      id_empresa: document.getElementById('id_empresa').value,
+      empresa: document.getElementById('empresa').value,
+      codigo_producto: document.getElementById('codigo_producto').value,
+      producto: document.getElementById('producto').value,
+      cantidad: parseInt(document.getElementById('cantidad').value),
+      precio: parseFloat(document.getElementById('precio').value)
+    };
+    fetch('/facturador/item', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos)
+    })
+    .then(() => {
+      // limpiar campos
+      document.getElementById('codigo_producto').value = '';
+      document.getElementById('producto').value = '';
+      document.getElementById('precio').value = '';
+      document.getElementById('cantidad').value = '';
+      // volver a codigo_producto
+      document.getElementById('codigo_producto').focus();
+      // actualizar prenota sin reload
+      actualizarPrenota();
+    });
+  }
+
+ function cerrarVenta(modo) {
+  fetch('/facturador/cerrar', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ modo })
+  })
+  .then(res => res.json())
+  .then(data => {
+    // Mostrar ticket solo si existe (modo p)
+    if (data.ticket) {
+      alert(data.ticket);
+    }
+
+    // Limpiar todo y volver a id_empresa
+    document.getElementById('id_empresa').value = '';
+    document.getElementById('empresa').value = '';
+    document.getElementById('direccion').value = '';
+    document.getElementById('telefono').value = '';
+    document.getElementById('codigo_producto').value = '';
+    document.getElementById('producto').value = '';
+    document.getElementById('precio').value = '';
+    document.getElementById('cantidad').value = '';
+    actualizarPrenota();
+    document.getElementById('id_empresa').focus();
+  }); // 👈 esta llave cierra el .then(data => { ... })
+}
+
+  function actualizarPrenota() {
+    fetch('/facturador')
+      .then(res => res.text())
+      .then(html => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const nuevaPrenota = doc.querySelector('#prenota').innerHTML;
+        document.querySelector('#prenota').innerHTML = nuevaPrenota;
+      });
+  }
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("facturadorForm");
+    if (form) form.reset();
+  });
+</script>

@@ -1,0 +1,43 @@
+<div class="container">
+  <div class="left">
+    <h2>Ingreso de Empresa</h2>
+    <form action="/empresa" method="POST">
+      <label>ID Empresa</label>
+      <input type="text" name="id_empresa" required>
+
+      <label>Nombre</label>
+      <input type="text" name="empresa" required>
+
+      <label>Dirección</label>
+      <input type="text" name="direccion">
+
+      <label>Teléfono</label>
+      <input type="text" name="telefono">
+
+      <label>Código Producto</label>
+      <input type="text" name="codigo_producto">
+
+      <button type="submit">Guardar</button>
+    </form>
+  </div>
+
+  <div class="right">
+    <h2>Empresas registradas</h2>
+    <% if (empresas && empresas.length > 0) { %>
+      <table>
+        <tr><th>ID</th><th>Empresa</th><th>Dirección</th><th>Teléfono</th><th>Código Producto</th></tr>
+        <% empresas.forEach(e => { %>
+          <tr>
+            <td><%= e.id_empresa %></td>
+            <td><%= e.empresa %></td>
+            <td><%= e.direccion %></td>
+            <td><%= e.telefono %></td>
+            <td><%= e.codigo_producto %></td>
+          </tr>
+        <% }) %>
+      </table>
+    <% } else { %>
+      <p>No hay empresas cargadas.</p>
+    <% } %>
+  </div>
+</div>

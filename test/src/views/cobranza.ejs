@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cobranza</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    nav ul li {
+      display: inline-block;
+    }
+
+    nav ul li a, nav ul li button {
+      background: #007bff;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    nav ul li a:hover, nav ul li button:hover {
+      background: #0056b3;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #555;
+    }
+
+    input[type="text"], input[type="number"] {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      background: #28a745;
+      color: #fff;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+
+    table th {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .left {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Menú de Cobranza</h1>
+    <nav>
+      <ul>
+        <li><a href="/cobranza">➕ Registrar Cobranza</a></li>
+        <li><a href="/cobranza/ticket">📋 Ticket 5.7 (Empresas con saldo)</a></li>
+        <li>
+          <form action="/cobranza/movimientos" method="get" style="display:inline;">
+            <label for="idEmpresa">🔎 Últimos 20 movimientos</label>
+            <input type="text" name="idEmpresa" id="idEmpresa" placeholder="ID Empresa" required>
+            <button type="submit">Ver</button>
+          </form>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="left">
+      <h2>Registrar Cobranza</h2>
+      <form action="/cobranza" method="POST">
+        <label>ID Empresa</label>
+        <input type="text" name="id_empresa" required autofocus>
+
+        <label>Valor</label>
+        <input type="number" step="0.01" name="valor" required>
+
+        <button type="submit">Registrar</button>
+      </form>
+
+      <a href="/cobranza/ticket"><button type="button">Ticket 5.7</button></a>
+    </div>
+  </div>
+
+  <% if (empresa) { %>
+    <div class="container">
+      <h2>Empresa: <%= empresa %></h2>
+      <p>Saldo actual: <%= saldo %></p>
+
+      <h3>Movimientos recientes</h3>
+      <table>
+        <tr><th>Fecha</th><th>Movimiento</th><th>Valor</th></tr>
+        <% cobranzas.forEach(c => { %>
+          <tr>
+            <td><%= c.fecha %></td>
+            <td><%= c.movimiento %></td>
+            <td><%= c.valor %></td>
+          </tr>
+        <% }) %>
+      </table>
+    </div>
+  <% } %>
+</body>
+</html>

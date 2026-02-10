@@ -1,0 +1,17 @@
+<div class="container">
+  <div class="left">
+    <h2>Subir Excel del Patrón</h2>
+    <form action="/comparador/upload" method="POST" enctype="multipart/form-data">
+      <input type="file" name="excel" accept=".xlsx,.xls" required>
+      <button type="submit">Comparar</button>
+    </form>
+  </div>
+  <div class="right">
+    <h2>Resultado de la comparación</h2>
+    <% if (resultado) { %>
+      <p><%= resultado %></p>
+    <% } else { %>
+      <p>No se ha realizado ninguna comparación aún.</p>
+    <% } %>
+  </div>
+</div>

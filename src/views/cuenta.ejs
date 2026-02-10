@@ -1,0 +1,35 @@
+<h1><%= title %></h1>
+
+<!-- Tabla de movimientos - Solo ordenada por fecha -->
+<table>
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>ID Empresa</th>
+      <th>Empresa</th>
+      <th>Movimiento</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (movimientos && movimientos.length > 0) { %>
+      <% movimientos.forEach(function(m) { %>
+        <tr>
+          <td><%= m.fecha %></td>
+          <td><%= m.id_empresa %></td>
+          <td><%= m.empresa %></td>
+          <td><strong><%= m.movimiento %></strong></td>
+          <td style="text-align: right;">$ <%= m.valor.toFixed(2) %></td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr>
+        <td colspan="5" style="text-align: center; padding: 20px;">No hay movimientos</td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+
+<% if (error) { %>
+  <p style="color:red;"><%= error %></p>
+<% } %>

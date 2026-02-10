@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    h2 { color: #333; margin-bottom: 20px; }
+    form { background: white; padding: 15px; border-radius: 5px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    form input, form button { margin-right: 10px; padding: 8px; }
+    form button { cursor: pointer; background: #007bff; color: white; border: none; border-radius: 3px; }
+    form button:hover { background: #0056b3; }
+    table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    table th, table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+    table th { background: #007bff; color: white; font-weight: bold; }
+    table tr:hover { background: #f5f5f5; }
+    .paginacion { margin-top: 20px; text-align: center; }
+    .paginacion a, .paginacion form { display: inline-block; margin: 0 10px; }
+    .debito { color: red; font-weight: bold; }
+    .credito { color: green; font-weight: bold; }
+    a { color: #007bff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { color: #666; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h2><%= title %></h2>
+
+  <form method="GET" action="/informes/notas">
+    <strong>Filtros:</strong><br><br>
+    Fecha:
+    <input type="date" name="fecha" value="<%= fechaISO %>">
+    &nbsp;
+    Factura:
+    <input type="text" name="numero_factura" value="<%= numero_factura || '' %>" placeholder="Nº factura">
+    &nbsp;
+    ID Empresa:
+    <input type="text" name="id_empresa" value="<%= id_empresa || '' %>" placeholder="ID empresa">
+    &nbsp;
+    <button type="submit">🔍 Buscar</button>
+    <button type="reset">🔄 Limpiar</button>
+  </form>
+
+  <p>Al ingresar se muestran automáticamente las ventas del día.</p>
+
+  <% if (registros && registros.length > 0) { %>
+    <table border="1" cellpadding="4">
+  <tr>
+    <th>Factura</th>
+    <th>Fecha</th>
+    <th>ID Emp</th>
+    <th>Empresa</th>
+    <th>Código</th>
+    <th>Producto</th>
+    <th>Cant</th>
+    <th>Precio</th>
+    <th>Subtotal</th>
+    <th>Total</th>
+    <th>Movimiento</th>
+    <th>Copia</th>
+  </tr>
+
+  <% registros.forEach(r => { %>
+    <tr>
+      <td><%= r.numero_factura %></td>
+      <td><%= r.fechaUY %></td>
+      <td><%= r.id_empresa %></td>
+      <td><%= r.empresa %></td>
+      <td><%= r.codigo_producto %></td>
+      <td><%= r.producto %></td>
+      <td><%= r.cantidad %></td>
+      <td><%= r.precio.toFixed(2) %></td>
+      <td><%= r.subtotal.toFixed(2) %></td>
+      <td><%= r.total.toFixed(2) %></td>
+      <td class="<%= r.movimiento %>">
+        <%= r.movimiento %>
+      </td>
+      <td>
+        <a href="/informes/notas/<%= r.numero_factura %>/copia" target="_blank">
+          2° vía
+        </a>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+  <% } else { %>
+    <div style="background: white; padding: 20px; border-radius: 5px; text-align: center; color: #666;">
+      <p><strong>❌ No hay registros para los filtros seleccionados.</strong></p>
+    </div>
+  <% } %>
+
+  <div class="paginacion">
+    <% if (page > 1) { %>
+      <a href="?page=<%= page - 1 %>&fecha=<%= fechaISO %>&id_empresa=<%= id_empresa || '' %>&numero_factura=<%= numero_factura || '' %>">
+        ⬅ Anterior
+      </a>
+    <% } %>
+
+    <strong>Página <%= page %> de <%= totalPages %></strong>
+
+    <% if (page < totalPages) { %>
+      <a href="?page=<%= page + 1 %>&fecha=<%= fechaISO %>&id_empresa=<%= id_empresa || '' %>&numero_factura=<%= numero_factura || '' %>">
+        Siguiente ➡
+      </a>
+    <% } %>
+
+    <form method="GET" action="/informes/notas" style="display:inline; margin-left: 20px;">
+      <input type="hidden" name="fecha" value="<%= fechaISO %>">
+      <input type="hidden" name="id_empresa" value="<%= id_empresa || '' %>">
+      <input type="hidden" name="numero_factura" value="<%= numero_factura || '' %>">
+
+      <label>Ir a página:</label>
+      <input type="number" name="page" min="1" max="<%= totalPages %>" value="<%= page %>" style="width: 60px;">
+      <button type="submit">Ir</button>
+    </form>
+  </div>
+
+</body>
+</html>

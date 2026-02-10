@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Movimientos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+
+    table th {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .saldo-positivo {
+      color: green;
+      font-weight: bold;
+    }
+
+    .saldo-negativo {
+      color: red;
+      font-weight: bold;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 15px;
+      background: #007bff;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    a:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Últimos Movimientos</h1>
+
+    <table>
+      <tr>
+        <th>Fecha</th>
+        <th>Empresa</th>
+        <th>Movimiento</th>
+        <th>Valor</th>
+        <th>Saldo acumulado</th>
+      </tr>
+      <% movimientos.forEach(m => { %>
+        <tr>
+          <td><%= m.fecha %></td>
+          <td><%= m.empresa %></td>
+          <td><%= m.movimiento %></td>
+          <td><%= m.valor toFixed(2)%></td>
+          <td class="<%= m.saldo >= 0 ? 'saldo-positivo' : 'saldo-negativo' %>">
+            <%= m.saldo %>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+
+    <a href="/cobranza">⬅ Volver a Cobranza</a>
+  </div>
+</body>
+</html>

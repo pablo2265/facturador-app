@@ -1,0 +1,175 @@
+<h1><%= title %></h1>
+
+<div style="padding: 20px; background-color: #f9f9f9; border-radius: 8px;">
+  
+  <!-- SECCIÓN 1: ABERTURA -->
+  <div style="margin-bottom: 30px; padding: 20px; background-color: #e7f5e7; border-left: 5px solid #28a745; border-radius: 5px;">
+    <h2 style="color: #155724; margin-top: 0;">🔓 Declarar Abertura</h2>
+    <% if (abertura > 0) { %>
+      <p style="font-size: 1.3em; font-weight: bold; color: #28a745;">
+        Abertura del día: <strong>$ <%= abertura.toFixed(2) %></strong>
+      </p>
+    <% } else { %>
+      <form id="aperturaForm" style="display: flex; gap: 10px; align-items: center;">
+        <label>Monto Inicial:</label>
+        <input type="number" id="montoAbertura" placeholder="0.00" step="0.01" min="0" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; width: 150px;">
+        <button type="submit" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Abrir Caja</button>
+      </form>
+    <% } %>
+  </div>
+
+  <!-- SECCIÓN 2: CRÉDITOS (Débitos de facturas) -->
+  <div style="margin-bottom: 30px; padding: 20px; background-color: #e3f2fd; border-left: 5px solid #1976d2; border-radius: 5px;">
+    <h2 style="color: #0d47a1; margin-top: 0;">💰 Créditos de Empresas</h2>
+    <p style="font-size: 1.3em; font-weight: bold; color: #1976d2;">
+      Total Créditos: <strong>$ <%= creditos.toFixed(2) %></strong>
+    </p>
+  </div>
+
+  <!-- SECCIÓN 3: DEPÓSITOS -->
+  <div style="margin-bottom: 30px; padding: 20px; background-color: #fff3e0; border-left: 5px solid #f57c00; border-radius: 5px;">
+    <h2 style="color: #e65100; margin-top: 0;">🏦 Depósitos del Día</h2>
+    
+    <% if (abertura > 0) { %>
+      <!-- Formulario para agregar depósito -->
+      <form id="depositoForm" style="display: flex; gap: 10px; align-items: center; margin-bottom: 15px;">
+        <label>Nuevo Depósito:</label>
+        <input type="number" id="montoDeposito" placeholder="0.00" step="0.01" min="0" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; width: 150px;">
+        <button type="submit" style="padding: 10px 20px; background-color: #f57c00; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Agregar Depósito</button>
+      </form>
+
+      <!-- Tabla de depósitos -->
+      <% if (depositos && depositos.length > 0) { %>
+        <table style="width: 100%; margin-top: 15px; border-collapse: collapse;">
+          <thead>
+            <tr style="background-color: #ffe0b2; border-bottom: 2px solid #f57c00;">
+              <th style="padding: 10px; text-align: left;">Monto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% depositos.forEach(d => { %>
+              <tr style="border-bottom: 1px solid #ffe0b2;">
+                <td style="padding: 10px;">$ <%= d.valor.toFixed(2) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p style="color: #999; font-style: italic;">No hay depósitos registrados aún</p>
+      <% } %>
+
+      <p style="font-size: 1.1em; font-weight: bold; margin-top: 15px; color: #f57c00;">
+        Total Depósitos: <strong>$ <%= totalDepositos.toFixed(2) %></strong>
+      </p>
+    <% } else { %>
+      <p style="color: #999; font-style: italic;">Primero debe declarar la abertura</p>
+    <% } %>
+  </div>
+
+  <!-- SECCIÓN 4: CIERRE -->
+  <% if (abertura > 0 && !cierre) { %>
+    <div style="padding: 20px; background-color: #f8d7da; border-left: 5px solid #dc3545; border-radius: 5px;">
+      <h2 style="color: #721c24; margin-top: 0;">🔒 Declarar Cierre</h2>
+      
+      <div style="background-color: white; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+        <p style="margin: 8px 0;">Abertura: <strong>$ <%= abertura.toFixed(2) %></strong></p>
+        <p style="margin: 8px 0;">+ Créditos: <strong>$ <%= creditos.toFixed(2) %></strong></p>
+        <p style="margin: 8px 0;">- Depósitos: <strong>$ <%= totalDepositos.toFixed(2) %></strong></p>
+        <hr style="margin: 10px 0;">
+        <p style="margin: 8px 0; font-size: 1.2em;">= <strong style="color: #dc3545;">Saldo Cierre: $ <%= saldoCierre.toFixed(2) %></strong></p>
+      </div>
+
+      <form id="cierreForm" style="display: flex; gap: 10px; align-items: center; justify-content: center;">
+        <input type="hidden" id="saldoCierre" value="<%= saldoCierre %>">
+        <button type="submit" style="padding: 12px 30px; background-color: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 1.1em;">Confirmar Cierre</button>
+      </form>
+    </div>
+  <% } else if (cierre !== null) { %>
+    <div style="padding: 20px; background-color: #d4edda; border-left: 5px solid #28a745; border-radius: 5px;">
+      <h2 style="color: #155724; margin-top: 0;">✅ Caja Cerrada</h2>
+      <p style="font-size: 1.2em; font-weight: bold; color: #28a745;">
+        Saldo de Cierre: $ <%= cierre.toFixed(2) %>
+      </p>
+    </div>
+  <% } %>
+
+</div>
+
+<script>
+  // Declarar abertura
+  document.getElementById('aperturaForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const monto = document.getElementById('montoAbertura').value;
+    
+    if (!monto || parseFloat(monto) < 0) {
+      alert('Por favor, ingresa un monto válido');
+      return;
+    }
+    
+    fetch('/caja/abertura', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ monto })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.ok) {
+        alert('Abertura registrada: $' + parseFloat(monto).toFixed(2));
+        location.reload();
+      } else {
+        alert('Error: ' + (data.error || 'Error desconocido'));
+      }
+    })
+    .catch(err => alert('Error al registrar abertura: ' + err));
+  });
+
+  // Agregar depósito
+  document.getElementById('depositoForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const monto = document.getElementById('montoDeposito').value;
+    
+    if (!monto || parseFloat(monto) <= 0) {
+      alert('Por favor, ingresa un monto válido');
+      return;
+    }
+    
+    fetch('/caja/deposito', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ monto })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.ok) {
+        alert('Depósito registrado: $' + parseFloat(monto).toFixed(2));
+        document.getElementById('montoDeposito').value = '';
+        location.reload();
+      } else {
+        alert('Error: ' + (data.error || 'Error desconocido'));
+      }
+    })
+    .catch(err => alert('Error al registrar depósito: ' + err));
+  });
+
+  // Declarar cierre
+  document.getElementById('cierreForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const saldoCierre = document.getElementById('saldoCierre').value;
+    
+    fetch('/caja/cierre', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ saldoCierre })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.ok) {
+        alert('Cierre registrado\nSaldo Final: $' + parseFloat(saldoCierre).toFixed(2));
+        location.reload();
+      } else {
+        alert('Error: ' + (data.error || 'Error desconocido'));
+      }
+    })
+    .catch(err => alert('Error al registrar cierre: ' + err));
+  });
+</script>

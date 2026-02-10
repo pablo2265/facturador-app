@@ -1,0 +1,50 @@
+<h1><%= title %></h1>
+
+<% if (!resultado) { %>
+  <form action="/comparador/upload" method="post" enctype="multipart/form-data" style="margin-bottom:20px;">
+    <label for="excel">Subir archivo Excel:</label>
+    <input type="file" id="excel" name="excel" />
+    <button type="submit">Comparar</button>
+  </form>
+
+<% } else if (typeof resultado === 'string') { %>
+  <p style="color:red;"><%= resultado %></p>
+
+<% } else if (resultado && resultado.length > 0) { %>
+  <table border="1" cellspacing="0" cellpadding="8" style="border-collapse:collapse; width:100%; text-align:center;">
+    <thead style="background-color:#f2f2f2;">
+      <tr>
+        <th>Empresa</th>
+        <th>Fecha Patrón</th>
+        <th>Monto Patrón</th>
+        <th>Fecha Factura</th>
+        <th>Total Factura</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (var i = 0; i < resultado.length; i++) { 
+           var item = resultado[i]; %>
+        <tr>
+          <td><%= item.empresa %></td>
+          <td><%= item.fechaPatron %></td>
+          <td><%= item.montoPatron %></td>
+          <td><%= item.fechaFactura || '-' %></td>
+          <td><%= item.totalFactura || '-' %></td>
+          <td>
+            <% if (item.accion === 'Nada hacer') { %>
+              <span style="font-weight:bold; color:green;">Nada hacer</span>
+            <% } else if (item.accion === 'Facturar') { %>
+              <span style="font-weight:bold; color:blue;">Facturar</span>
+            <% } else { %>
+              <span style="font-weight:bold; color:orange;">Cargar</span>
+            <% } %>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+
+<% } else { %>
+  <p>No hay resultados para mostrar.</p>
+<% } %>

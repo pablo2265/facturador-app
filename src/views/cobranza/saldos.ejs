@@ -1,0 +1,20 @@
+<h2>Saldo de Clientes</h2>
+<p>Fecha: <strong><%= fecha %></strong></p>
+
+<table border="1" cellpadding="4">
+  <tr>
+    <th>ID Empresa</th>
+    <th>Empresa</th>
+    <th>Saldo</th>
+  </tr>
+
+  <% saldos.forEach(s => { %>
+    <tr>
+      <td><%= s.id_empresa %></td>
+      <td><%= s.empresa %></td>
+      <td style="text-align:right; color:<%= s.saldo < 0 ? 'red' : 'green' %>;">
+        $ <%= Number(s.saldo).toFixed(2) %>
+      </td>
+    </tr>
+  <% }) %>
+</table>

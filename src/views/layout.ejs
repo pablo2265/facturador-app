@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= typeof title !== 'undefined' ? title : 'Sistema' %> - Sistema de Facturación</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">Sistema Corporativo</div>
+    <nav>
+      <ul>
+        <li><a href="/facturador">Facturador</a></li>
+        <li><a href="/producto">Producto</a></li>
+        <li><a href="/empresa">Empresa</a></li>
+        <li><a href="/cobranza">Cobranza</a></li>
+        <li><a href="/informes">Informes</a></li>
+        <li><a href="/comparador">Comparador</a></li>
+        <li><a href="/cuenta">Cuenta</a></li>
+        <li><a href="/caja">Caja</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <%- body %>
+  </main>
+
+  <footer>
+    <p>Sistema de Facturación © 2026 - Rivera</p>
+  </footer>
+</body>
+</html>

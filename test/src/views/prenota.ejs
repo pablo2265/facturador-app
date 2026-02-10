@@ -1,0 +1,26 @@
+<div class="container">
+  <div class="left">
+    <h2>Consulta de PreNotas</h2>
+    <p>Listado de ítems en confección antes de cerrar la venta.</p>
+  </div>
+  <div class="right">
+    <h2>PreNotas actuales</h2>
+    <% if (prenotas && prenotas.length > 0) { %>
+      <table>
+        <tr><th>Factura</th><th>Fecha</th><th>Empresa</th><th>Producto</th><th>Cantidad</th><th>Total</th></tr>
+        <% prenotas.forEach(p => { %>
+          <tr>
+            <td><%= p.numero_factura %></td>
+            <td><%= p.fecha %></td>
+            <td><%= p.empresa %></td>
+            <td><%= p.producto %></td>
+            <td><%= p.cantidad %></td>
+            <td><%= p.total %></td>
+          </tr>
+        <% }) %>
+      </table>
+    <% } else { %>
+      <p>No hay prenotas activas.</p>
+    <% } %>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="left">
+    <h2>Ingreso de Producto</h2>
+    <form action="/producto" method="POST">
+      <label>Código</label>
+      <input type="text" name="codigo_producto" required>
+      <label>Producto</label>
+      <input type="text" name="producto" required>
+      <label>Detalle</label>
+      <input type="text" name="detalle">
+      <label>Precio</label>
+      <input type="number" step="0.01" name="precio" required>
+      <button type="submit">Guardar</button>
+    </form>
+  </div>
+  <div class="right">
+    <h2>Productos registrados</h2>
+    <% if (productos && productos.length > 0) { %>
+      <table>
+        <tr><th>Código</th><th>Producto</th><th>Detalle</th><th>Precio</th></tr>
+        <% productos.forEach(p => { %>
+          <tr>
+            <td><%= p.codigo_producto %></td>
+            <td><%= p.producto %></td>
+            <td><%= p.detalle %></td>
+            <td><%= p.precio %></td>
+          </tr>
+        <% }) %>
+      </table>
+    <% } else { %>
+      <p>No hay productos cargados.</p>
+    <% } %>
+  </div>
+</div>

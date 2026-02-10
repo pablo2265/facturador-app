@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Notas (Factura cerrada)</title>
+</head>
+<body>
+  <h1>Listado de Notas (Factura cerrada)</h1>
+
+  <!-- Filtro por id_empresa -->
+  <form method="get" action="/informes/notas">
+    <label for="id_empresa">Código Empresa:</label>
+    <input type="text" id="id_empresa" name="id_empresa" value="<%= idEmpresa %>" placeholder="Ej: 24">
+    <button type="submit">Filtrar</button>
+  </form>
+
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>Número Factura</th>
+      <th>Fecha</th>
+      <th>ID Empresa</th>
+      <th>Empresa</th>
+      <th>Código Producto</th>
+      <th>Producto</th>
+      <th>Cantidad</th>
+      <th>Precio</th>
+      <th>Subtotal</th>
+      <th>Total</th>
+    </tr>
+    <% notas.forEach(n => { %>
+      <tr>
+        <td><%= n.numero_factura %></td>
+        <td><%= n.fecha %></td>
+        <td><%= n.id_empresa %></td>
+        <td><%= n.empresa %></td>
+        <td><%= n.codigo_producto %></td>
+        <td><%= n.producto %></td>
+        <td><%= n.cantidad %></td>
+        <td><%= n.precio %></td>
+        <td><%= n.subtotal %></td>
+        <td><%= n.total %></td>
+      </tr>
+    <% }) %>
+  </table>
+</body>
+</html>

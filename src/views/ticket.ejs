@@ -1,0 +1,11 @@
+<h2>Ticket 5.7 - Empresas con saldo</h2>
+<table>
+  <tr><th>ID Empresa</th><th>Empresa</th><th>Saldo</th></tr>
+  <% clientes.forEach(c => { %>
+    <tr>
+      <td><%= c.id_empresa %></td>
+      <td><%= c.empresa.substring(0, 12) %></td>
+      <td><%= c.saldo %></td>
+    </tr>
+  <% }) %>
+</table>

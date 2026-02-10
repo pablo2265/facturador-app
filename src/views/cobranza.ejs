@@ -1,0 +1,59 @@
+<%
+  function fechaUY(f) {
+    if (!f) return '';
+    const d = new Date(f);
+    if (isNaN(d)) return f; // fallback seguro
+    return d.toLocaleDateString('es-UY');
+  }
+
+  const form = `
+    <h2>Registrar Cobranza</h2>
+
+    <form action="/cobranza" method="POST">
+      <label>ID Empresa</label>
+      <input type="text" name="id_empresa" required autofocus>
+
+      <label>Valor</label>
+      <input type="number" step="0.01" name="valor" required>
+
+      <button type="submit">Registrar</button>
+    </form>
+  `;
+%>
+
+<%- include('cobranza/layout', { form, grid: '' }) %>
+
+<% if (empresa) { %>
+  <hr>
+
+  <h2>Empresa: <%= empresa %></h2>
+
+  <p style="font-size:1.4em; font-weight:bold;">
+    Saldo histórico actual: $ <%= Number(saldo).toFixed(2) %>
+  </p>
+
+  <p><em>Últimos 20 movimientos (foto del momento)</em></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Movimiento</th>
+        <th>Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% cobranzas.forEach(c => { %>
+        <tr>
+          <td><%= fechaUY(c.fecha) %></td>
+          <td style="color:<%= c.movimiento === 'credito' ? 'green' : 'red' %>">
+            <%= c.movimiento %>
+          </td>
+          <td style="text-align:right; color:<%= c.movimiento === 'credito' ? 'green' : 'red' %>">
+            <%= Number(c.valor).toFixed(2) %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

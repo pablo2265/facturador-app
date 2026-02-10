@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Facturas cerradas</title>
+</head>
+<body>
+  <h1>Listado de Facturas cerradas</h1>
+
+  <!-- Filtro por id_empresa -->
+  <form method="get" action="/informes/facturas">
+    <label for="id_empresa">Código Empresa:</label>
+    <input type="text" id="id_empresa" name="id_empresa" value="<%= idEmpresa %>" placeholder="Ej: 24">
+    <button type="submit">Filtrar</button>
+  </form>
+
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>Número Factura</th>
+      <th>Fecha</th>
+      <th>ID Empresa</th>
+      <th>Empresa</th>
+      <th>Código Producto</th>
+      <th>Producto</th>
+      <th>Cantidad</th>
+      <th>Precio</th>
+      <th>Subtotal</th>
+      <th>Total</th>
+    </tr>
+    <% facturas.forEach(f => { %>
+      <tr>
+        <td><%= f.numero_factura %></td>
+        <td><%= f.fecha %></td>
+        <td><%= f.id_empresa %></td>
+        <td><%= f.empresa %></td>
+        <td><%= f.codigo_producto %></td>
+        <td><%= f.producto %></td>
+        <td><%= f.cantidad %></td>
+        <td><%= f.precio toFixed(2) %></td>
+        <td><%= f.subtotal toFixed(2) %></td>
+        <td><%= f.total toFixed(2) %></td>
+      </tr>
+    <% }) %>
+  </table>
+</body>
+</html>

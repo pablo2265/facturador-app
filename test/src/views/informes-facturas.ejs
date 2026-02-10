@@ -1,0 +1,26 @@
+<div class="container">
+  <div class="left">
+    <h2>Consulta de Facturas</h2>
+    <p>Listado de todas las facturas emitidas.</p>
+  </div>
+  <div class="right">
+    <h2>Facturas</h2>
+    <% if (facturas && facturas.length > 0) { %>
+      <table>
+        <tr><th>Número</th><th>Fecha</th><th>Empresa</th><th>Producto</th><th>Cantidad</th><th>Total</th></tr>
+        <% facturas.forEach(f => { %>
+          <tr>
+            <td><%= f.numero_factura %></td>
+            <td><%= f.fecha %></td>
+            <td><%= f.empresa %></td>
+            <td><%= f.producto %></td>
+            <td><%= f.cantidad %></td>
+            <td><%= f.total %></td>
+          </tr>
+        <% }) %>
+      </table>
+    <% } else { %>
+      <p>No hay facturas registradas.</p>
+    <% } %>
+  </div>
+</div>

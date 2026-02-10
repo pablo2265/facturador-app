@@ -1,0 +1,24 @@
+<div class="container">
+  <div class="left">
+    <h2>Consulta de Caja</h2>
+    <p>Movimientos financieros registrados (débitos y créditos).</p>
+  </div>
+  <div class="right">
+    <h2>Movimientos de Cuenta</h2>
+    <% if (movimientos && movimientos.length > 0) { %>
+      <table>
+        <tr><th>Fecha</th><th>Empresa</th><th>Movimiento</th><th>Valor</th></tr>
+        <% movimientos.forEach(m => { %>
+          <tr>
+            <td><%= m.fecha %></td>
+            <td><%= m.empresa %></td>
+            <td><%= m.movimiento %></td>
+            <td><%= m.valor %></td>
+          </tr>
+        <% }) %>
+      </table>
+    <% } else { %>
+      <p>No hay movimientos registrados.</p>
+    <% } %>
+  </div>
+</div>
